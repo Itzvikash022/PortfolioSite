@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Star, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Loader2, User } from 'lucide-react';
 import { fetchAPI } from '../utils/api';
+import FallbackImage from './FallbackImage';
 
 export default function Testimonials() {
   const [testimonials, setTestimonials] = useState([]);
@@ -68,10 +69,12 @@ export default function Testimonials() {
                     className="w-full flex-shrink-0 px-4 flex flex-col items-center text-center"
                   >
                     {/* Avatar */}
-                    <img 
-                      src={testimonial.image} 
-                      alt={testimonial.name} 
+                    <FallbackImage
+                      src={testimonial.image}
+                      alt={testimonial.name}
                       className="w-20 h-20 rounded-full object-cover mb-4 border-2 border-accent shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+                      fallback={<User size={32} className="text-accent" />}
+                      fallbackClassName="w-20 h-20 rounded-full mb-4 border-2 border-accent bg-bg-card flex items-center justify-center shadow-[0_0_15px_rgba(250,204,21,0.3)]"
                     />
                     
                     {/* Name & Role */}

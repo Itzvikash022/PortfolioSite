@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { fetchAPI } from '../utils/api';
 import { Sk } from './Skeleton';
+import FallbackImage from './FallbackImage';
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
@@ -52,10 +53,12 @@ export default function Blog() {
             >
               {/* Image */}
               <div className="h-48 overflow-hidden bg-bg-card">
-                <img 
-                  src={post.image} 
-                  alt={post.title} 
+                <FallbackImage
+                  src={post.image}
+                  alt={post.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fallback={<FileText size={36} className="text-text-secondary/50" />}
+                  fallbackClassName="w-full h-full flex items-center justify-center bg-bg-card"
                 />
               </div>
               

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, User } from 'lucide-react';
 import { StatSkeleton } from './Skeleton';
 
 export default function Hero() {
@@ -90,8 +90,9 @@ export default function Hero() {
 
   return (
     <section className="relative w-full rounded-2xl overflow-hidden mb-8" id="home">
-      <div className="absolute inset-0 z-0">
-        <img src="/images/hero-bg.webp" alt="Hero background" className="w-full h-full object-cover opacity-30" />
+      <div className="absolute inset-0 z-0 bg-bg-card/60" aria-hidden="true">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-text-primary)_6%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-text-primary)_6%,transparent)_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_35%,color-mix(in_srgb,var(--color-accent)_18%,transparent),transparent_55%)]"></div>
         <div className="absolute inset-0 bg-gradient-to-r from-bg-primary via-bg-primary/80 to-transparent"></div>
       </div>
 
@@ -120,9 +121,14 @@ export default function Hero() {
         </div>
 
         <div className="flex-1 relative flex justify-center md:justify-end animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-          <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+          <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
             <div className="absolute inset-0 bg-accent/20 rounded-full blur-[80px]"></div>
-            <img src="/images/hero-portrait.webp" alt="Portrait" className="relative z-10 w-full h-full object-contain filter drop-shadow-2xl" />
+            <div
+              className="relative z-10 w-48 h-48 md:w-60 md:h-60 lg:w-72 lg:h-72 rounded-full border border-white/10 bg-bg-card/60 backdrop-blur-sm flex items-center justify-center shadow-2xl"
+              aria-hidden="true"
+            >
+              <User className="w-24 h-24 md:w-32 md:h-32 text-accent/80" strokeWidth={1.5} aria-hidden="true" />
+            </div>
           </div>
         </div>
       </div>

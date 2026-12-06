@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Check, Download } from 'lucide-react';
+import { Check, Download, User } from 'lucide-react';
 import { FaLinkedinIn, FaGithub, FaTwitter, FaInstagram, FaDiscord, FaTelegram } from 'react-icons/fa';
 import { fetchAPI } from '../utils/api';
 import { Sk } from './Skeleton';
+import FallbackImage from './FallbackImage';
 
 export default function Sidebar({ className = '' }) {
   const [profile, setProfile] = useState(null);
@@ -84,10 +85,12 @@ export default function Sidebar({ className = '' }) {
       {/* Profile Section */}
       <div className="p-6 flex flex-col items-center border-b border-white/5 bg-bg-card/50">
         <div className="relative mb-4">
-          <img
+          <FallbackImage
             src={avatarSrc}
             alt={name}
             className="w-24 h-24 rounded-full object-cover border-2 border-bg-card"
+            fallback={<User size={36} className="text-accent" />}
+            fallbackClassName="w-24 h-24 rounded-full border-2 border-bg-card bg-bg-card flex items-center justify-center"
           />
           <div className="absolute bottom-1 right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-bg-card"></div>
         </div>

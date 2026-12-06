@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ExternalLink, Award } from 'lucide-react';
 import { fetchAPI } from '../utils/api';
 import { Sk } from './Skeleton';
+import FallbackImage from './FallbackImage';
 
 export default function Certificates() {
   const [certs, setCerts] = useState([]);
@@ -55,19 +56,13 @@ export default function Certificates() {
               <div className="flex items-start justify-between gap-4">
                 {/* Name + Icon */}
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  {cert.icon ? (
-                    <div className="relative flex-shrink-0">
-                      <img
-                        src={cert.icon}
-                        alt={cert.name}
-                        className="w-9 h-9 rounded object-contain bg-white/5 p-1 border border-white/10"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex-shrink-0 w-9 h-9 rounded bg-accent/10 border border-accent/20 flex items-center justify-center">
-                      <Award size={18} className="text-accent" />
-                    </div>
-                  )}
+                  <FallbackImage
+                    src={cert.icon}
+                    alt={cert.name}
+                    className="w-9 h-9 rounded object-contain bg-white/5 p-1 border border-white/10 flex-shrink-0"
+                    fallback={<Award size={18} className="text-accent" />}
+                    fallbackClassName="flex-shrink-0 w-9 h-9 rounded bg-accent/10 border border-accent/20 flex items-center justify-center"
+                  />
                   <div className="min-w-0">
                     <h3 className="font-bold text-text-primary text-sm leading-tight group-hover:text-accent transition-colors truncate">
                       {cert.name}

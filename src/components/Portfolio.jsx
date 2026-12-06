@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { ChevronRight, ChevronLeft, X, Loader2, GitBranch, ExternalLink } from 'lucide-react';
+import { ChevronRight, ChevronLeft, X, Loader2, GitBranch, ExternalLink, ImageOff, FolderKanban } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fetchAPI } from '../utils/api';
 import { PortfolioGridSkeleton } from './Skeleton';
+import FallbackImage from './FallbackImage';
 
 const CATEGORIES = ['All', 'Frontend', 'Backend', 'Full Stack', 'Mobile', 'DevOps', 'Management', 'Design', 'Other'];
 
@@ -27,9 +28,8 @@ function Carousel({ images }) {
   return (
     <>
       <AnimatePresence>
-        <motion.img
+        <motion.div
           key={index}
-          src={images[index]}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -42,9 +42,16 @@ function Carousel({ images }) {
             if (swipe < -100) paginate(1);
             else if (swipe > 100) paginate(-1);
           }}
-          className="absolute inset-0 w-full h-full object-cover cursor-grab active:cursor-grabbing"
-          alt="project slide"
-        />
+          className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"
+        >
+          <FallbackImage
+            src={images[index]}
+            alt="project slide"
+            className="w-full h-full object-cover pointer-events-none select-none"
+            fallback={<ImageOff size={40} className="text-text-secondary/50" />}
+            fallbackClassName="w-full h-full flex items-center justify-center bg-bg-card"
+          />
+        </motion.div>
       </AnimatePresence>
       
       {/* Arrows (shown on hover) */}
@@ -138,10 +145,12 @@ export default function Portfolio() {
             >
               {/* Image Wrapper */}
               <div className="aspect-[4/3] bg-bg-card overflow-hidden">
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
+                <FallbackImage
+                  src={item.image}
+                  alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  fallback={<FolderKanban size={36} className="text-text-secondary/50" />}
+                  fallbackClassName="w-full h-full flex items-center justify-center bg-bg-card"
                 />
               </div>
               
