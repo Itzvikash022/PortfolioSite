@@ -1,0 +1,182 @@
+{
+  "personal": {
+    "name": "Alex Rivera",
+    "role1": "Full-Stack Developer",
+    "role2": "UI/UX Engineer",
+    "residence": "United States",
+    "city": "Austin, TX",
+    "age": 26,
+    "githubUsername": "octocat",
+    "yearsExperience": 4,
+    "completedProjects": 18,
+    "email": "alex.rivera@example.com",
+    "phone": "+1 (555) 019-2834",
+    "address": "Austin, Texas, USA",
+    "languages": [
+      { "label": "English", "value": 100 },
+      { "label": "Spanish", "value": 85 },
+      { "label": "French", "value": 60 }
+    ],
+    "skills": [
+      { "label": "React / Next.js", "value": 95 },
+      { "label": "Node.js / Express", "value": 90 },
+      { "label": "TypeScript", "value": 88 },
+      { "label": "Tailwind CSS", "value": 94 }
+    ],
+    "tools": [
+      "React, Vite, Next.js",
+      "Tailwind CSS, Framer Motion",
+      "Node.js, Express, MongoDB",
+      "Docker, Git, GitHub Actions"
+    ],
+    "socials": {
+      "linkedin": "https://linkedin.com",
+      "github": "https://github.com",
+      "twitter": "https://twitter.com",
+      "instagram": "",
+      "discord": "",
+      "telegram": ""
+    }
+  },
+  "githubStats": {
+    "commits": 420,
+    "repos": 24
+  },
+  "projects": [
+    {
+      "_id": "dummy-proj-1",
+      "title": "CloudPulse Analytics",
+      "category": "Full Stack",
+      "image": "",
+      "images": [],
+      "description": "Real-time infrastructure monitoring dashboard with streaming metrics, custom alert rules, and role-based team workspaces.",
+      "date": "2026",
+      "role": "Lead Full-Stack Developer",
+      "previewLink": "https://example.com/cloudpulse",
+      "githubLink": "https://github.com/example/cloudpulse"
+    },
+    {
+      "_id": "dummy-proj-2",
+      "title": "Minimalist Design System",
+      "category": "Frontend",
+      "image": "",
+      "images": [],
+      "description": "Accessible React component library and design token pipeline built with Tailwind CSS and Radix primitives.",
+      "date": "2025",
+      "role": "Frontend Architect",
+      "previewLink": "https://example.com/design-system",
+      "githubLink": "https://github.com/example/design-system"
+    },
+    {
+      "_id": "dummy-proj-3",
+      "title": "EdgeCache Gateway",
+      "category": "Backend",
+      "image": "",
+      "images": [],
+      "description": "High-throughput API gateway and distributed rate-limiter written in Node.js with Redis backing.",
+      "date": "2025",
+      "role": "Backend Engineer",
+      "previewLink": "",
+      "githubLink": "https://github.com/example/edgecache"
+    },
+    {
+      "_id": "dummy-proj-4",
+      "title": "TrackFlow Mobile",
+      "category": "Mobile",
+      "image": "",
+      "images": [],
+      "description": "Cross-platform habit and sprint tracker with offline-first sync and dark-mode native gestures.",
+      "date": "2024",
+      "role": "Mobile Developer",
+      "previewLink": "https://example.com/trackflow",
+      "githubLink": ""
+    }
+  ],
+  "blogs": [
+    {
+      "_id": "dummy-blog-1",
+      "title": "Designing Resilient UI Fallbacks in React",
+      "excerpt": "How declarative error boundaries and image fallbacks prevent broken layouts in production.",
+      "content": "Full article content coming soon.",
+      "image": "",
+      "tags": ["React", "UI/UX"],
+      "date": "12 Jan 2026"
+    },
+    {
+      "_id": "dummy-blog-2",
+      "title": "Scaling Express APIs on Serverless Platforms",
+      "excerpt": "Practical patterns for connection pooling, cold-start reduction, and caching.",
+      "content": "Full article content coming soon.",
+      "image": "",
+      "tags": ["Node.js", "Backend"],
+      "date": "03 Dec 2025"
+    },
+    {
+      "_id": "dummy-blog-3",
+      "title": "CSS Grid & Subgrid Patterns for Dashboards",
+      "excerpt": "Building responsive multi-pane layouts without brittle media-query overrides.",
+      "content": "Full article content coming soon.",
+      "image": "",
+      "tags": ["CSS", "Tailwind"],
+      "date": "18 Nov 2025"
+    }
+  ],
+  "certificates": [
+    {
+      "_id": "dummy-cert-1",
+      "name": "AWS Certified Developer – Associate",
+      "about": "Cloud-native application development, serverless architectures, and IAM security.",
+      "link": "https://example.com/cert/aws",
+      "icon": ""
+    },
+    {
+      "_id": "dummy-cert-2",
+      "name": "Meta Front-End Developer",
+      "about": "Advanced React patterns, accessibility, and responsive UI engineering.",
+      "link": "https://example.com/cert/meta",
+      "icon": ""
+    }
+  ],
+  "testimonials": [
+    {
+      "_id": "dummy-test-1",
+      "name": "Jordan Lee",
+      "role": "Product Manager, Acme Cloud",
+      "text": "Alex delivered our analytics dashboard ahead of schedule with rock-solid performance and clean UX.",
+      "image": ""
+    },
+    {
+      "_id": "dummy-test-2",
+      "name": "Priya Nair",
+      "role": "Engineering Lead, NovaLabs",
+      "text": "Thoughtful architecture, great communication, and zero regressions across releases.",
+      "image": ""
+    }
+  ],
+  "timeline": [
+    {
+      "_id": "dummy-tl-1",
+      "type": "Experience",
+      "title": "Senior Frontend Engineer",
+      "subtitle": "Acme Cloud Inc.",
+      "duration": "2024 - Present",
+      "description": "Leading React architecture, design systems, and performance optimization for enterprise web apps."
+    },
+    {
+      "_id": "dummy-tl-2",
+      "type": "Experience",
+      "title": "Full-Stack Developer",
+      "subtitle": "NovaLabs",
+      "duration": "2022 - 2024",
+      "description": "Built REST APIs with Node.js/Express and MongoDB alongside interactive React dashboards."
+    },
+    {
+      "_id": "dummy-tl-3",
+      "type": "Education",
+      "title": "B.S. in Computer Science",
+      "subtitle": "State University",
+      "duration": "2018 - 2022",
+      "description": "Focused on software engineering, distributed systems, and human-computer interaction."
+    }
+  ]
+}

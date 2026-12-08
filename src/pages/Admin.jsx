@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, User, Briefcase, FileText, Upload, Plus, Trash2, Check, ExternalLink, Mail, MessageSquare, Loader2, Save, X, Star, Globe } from 'lucide-react';
-import { fetchAPI } from '../utils/api';
+import { fetchAPI, STATIC_DATA_STORAGE_KEY, isStaticDataEnabled } from '../utils/api';
 import { PersonalInfoSkeleton, AdminRowSkeleton, BlogRowSkeleton } from '../components/Skeleton';
 
 export default function Admin() {
@@ -77,6 +77,17 @@ function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('personal');
   // Track which tabs have been opened at least once — only mount them when visited
   const [visited, setVisited] = useState(new Set(['personal']));
+  const [useStaticData, setUseStaticData] = useState(() => isStaticDataEnabled());
+
+  const toggleStaticData = () => {
+    const next = !useStaticData;
+    setUseStaticData(next);
+    try {
+      localStorage.setItem(STATIC_DATA_STORAGE_KEY, String(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const switchTab = (tab) => {
     setActiveTab(tab);
@@ -105,8 +116,30 @@ function AdminDashboard() {
           <AdminTabButton icon={Mail} label="Inbox" id="inbox" active={activeTab} setActive={switchTab} />
         </nav>
 
-        <div className="p-4 border-t border-white/5 hidden md:block">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between w-full p-3 text-sm text-text-secondary hover:text-accent bg-bg-primary rounded-md transition-colors border border-white/5">
+        <div className="p-4 border-t border-white/5 space-y-3">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={useStaticData}
+            onClick={toggleStaticData}
+            className="flex items-center justify-between w-full p-3 text-xs bg-bg-primary rounded-md border border-white/5 hover:border-accent/30 transition-colors text-left"
+          >
+            <div>
+              <span className="block font-bold text-text-primary">Static Dummy Data</span>
+              <span className="text-[11px] text-text-secondary">
+                {useStaticData ? 'Public site uses static JSON' : 'Public site uses live DB'}
+              </span>
+            </div>
+            <span
+              className={`w-10 h-5 rounded-full p-0.5 transition-colors flex items-center ${
+                useStaticData ? 'bg-accent justify-end' : 'bg-white/15 justify-start'
+              }`}
+            >
+              <span className="w-4 h-4 rounded-full bg-bg-primary shadow" />
+            </span>
+          </button>
+
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden md:flex items-center justify-between w-full p-3 text-sm text-text-secondary hover:text-accent bg-bg-primary rounded-md transition-colors border border-white/5">
             View Live Site <ExternalLink size={14} />
           </a>
         </div>

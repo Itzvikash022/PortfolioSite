@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { ChevronRight, User } from 'lucide-react';
 import { StatSkeleton } from './Skeleton';
+import { fetchAPI } from '../utils/api';
 
 export default function Hero() {
   const [sentences, setSentences] = useState(['I build web and mobile applications']);
@@ -33,18 +34,14 @@ export default function Hero() {
     // 2. Load Dynamic Stats
     const fetchStats = async () => {
       try {
-        const profileRes = await fetch('/api/personal');
-        const profile = await profileRes.json();
-        
-        const projectsRes = await fetch('/api/projects');
-        const projects = await projectsRes.json();
+        const profile = await fetchAPI('/personal');
+        const projects = await fetchAPI('/projects');
         
         let ghStats = { commits: 0, repos: 0 };
         
         if (profile.githubUsername) {
           try {
-            const ghRes = await fetch(`/api/github-stats/${profile.githubUsername}`);
-            ghStats = await ghRes.json();
+            ghStats = await fetchAPI(`/github-stats/${profile.githubUsername}`);
           } catch (e) { 
             console.error("GH fetch fail", e);
             ghStats = { commits: 240, repos: 16 }; // Decent fallbacks if everything fails
