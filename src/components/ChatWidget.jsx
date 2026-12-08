@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useDragControls } from 'framer-motion';
-import { MessageSquare, X, ArrowRight } from 'lucide-react';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useDragControls, useMotionValue } from 'framer-motion';
+import { MessageSquare, X, ArrowRight, Maximize2, Minimize2 } from 'lucide-react';
 
 export default function ChatWidget() {
   const [phase, setPhase] = useState('fab'); // fab, shooting, input, chat
@@ -8,8 +8,56 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     { id: 1, text: "Hi! How can I help you today?", isBot: true }
   ]);
+  const [isExpanded, setIsExpanded] = useState(false);
   const messagesEndRef = useRef(null);
+  const constraintsRef = useRef(null);
+  const widgetRef = useRef(null);
   const dragControls = useDragControls();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const clampPosition = useCallback(() => {
+    if (!widgetRef.current || !constraintsRef.current) return;
+    const bounds = constraintsRef.current.getBoundingClientRect();
+    const rect = widgetRef.current.getBoundingClientRect();
+
+    let dx = 0;
+    let dy = 0;
+
+    if (rect.left < bounds.left) {
+      dx = bounds.left - rect.left;
+    } else if (rect.right > bounds.right) {
+      dx = bounds.right - rect.right;
+    }
+
+    if (rect.top < bounds.top) {
+      dy = bounds.top - rect.top;
+    } else if (rect.bottom > bounds.bottom) {
+      dy = bounds.bottom - rect.bottom;
+    }
+
+    if (dx !== 0) x.set(x.get() + dx);
+    if (dy !== 0) y.set(y.get() + dy);
+  }, [x, y]);
+
+  useEffect(() => {
+    if (phase !== 'input' && phase !== 'chat') return;
+
+    const rafId = requestAnimationFrame(clampPosition);
+    window.addEventListener('resize', clampPosition);
+
+    let observer;
+    if (widgetRef.current && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(clampPosition);
+      observer.observe(widgetRef.current);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', clampPosition);
+      if (observer) observer.disconnect();
+    };
+  }, [phase, isExpanded, clampPosition]);
 
   useEffect(() => {
     if (phase === 'chat' && messagesEndRef.current) {
@@ -40,6 +88,10 @@ export default function ChatWidget() {
 
   return (
     <>
+      <div
+        ref={constraintsRef}
+        className="fixed inset-2 sm:inset-4 pointer-events-none"
+      />
       <AnimatePresence>
         {phase === 'fab' && (
           <motion.div
@@ -67,16 +119,18 @@ export default function ChatWidget() {
 
         {phase === 'input' && (
           <motion.div
+            ref={widgetRef}
             key="input"
             layoutId="chat-wrapper"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8 }}
             drag
-            dragConstraints={{ left: -500, right: 500, top: -500, bottom: 50 }}
+            dragConstraints={constraintsRef}
             dragElastic={0.1}
             dragMomentum={false}
-            className="fixed bottom-8 left-0 right-0 mx-auto w-[90vw] max-w-3xl h-14 glass-card backdrop-blur-md bg-bg-card/70 border border-white/10 rounded-full flex items-center px-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 overflow-hidden cursor-text"
+            style={{ x, y }}
+            className="fixed bottom-8 left-0 right-0 mx-auto w-[calc(100vw-1rem)] sm:w-[90vw] max-w-[min(48rem,calc(100vw-1rem))] h-14 glass-card backdrop-blur-md bg-bg-card/70 border border-white/10 rounded-full flex items-center px-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)] z-50 overflow-hidden cursor-text"
             onClick={() => setPhase('chat')}
           >
             <input
@@ -100,6 +154,7 @@ export default function ChatWidget() {
 
         {phase === 'chat' && (
           <motion.div
+            ref={widgetRef}
             key="chat"
             layoutId="chat-wrapper"
             initial={{ opacity: 0, y: 20 }}
@@ -108,11 +163,15 @@ export default function ChatWidget() {
             drag
             dragListener={false}
             dragControls={dragControls}
-            dragConstraints={{ left: -500, right: 500, top: -500, bottom: 50 }}
+            dragConstraints={constraintsRef}
             dragElastic={0.1}
             dragMomentum={false}
-            style={{ touchAction: 'auto' }}
-            className="fixed bottom-8 left-0 right-0 mx-auto w-[90vw] max-w-3xl h-[450px] min-h-[350px] min-w-[300px] glass-card backdrop-blur-xl bg-bg-card/85 border border-white/10 rounded-2xl flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-50 overflow-hidden resize"
+            style={{ x, y, touchAction: 'auto' }}
+            className={`fixed bottom-8 left-0 right-0 mx-auto glass-card backdrop-blur-xl bg-bg-card/85 border border-white/10 rounded-2xl flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.6)] z-50 overflow-hidden resize ${
+              isExpanded
+                ? 'w-[calc(100vw-1rem)] sm:w-[92vw] max-w-[min(64rem,calc(100vw-1rem))] min-w-[min(300px,calc(100vw-1rem))] h-[calc(100dvh-4rem)] min-h-[min(350px,calc(100dvh-4rem))] max-h-[calc(100dvh-2rem)]'
+                : 'w-[calc(100vw-1rem)] sm:w-[90vw] max-w-[min(48rem,calc(100vw-1rem))] min-w-[min(300px,calc(100vw-1rem))] h-[min(450px,calc(100dvh-4rem))] min-h-[min(350px,calc(100dvh-4rem))] max-h-[calc(100dvh-2rem)]'
+            }`}
           >
             {/* Header (Drag Handle) */}
             <div
@@ -128,13 +187,25 @@ export default function ChatWidget() {
                   <p className="text-xs text-text-secondary">Online</p>
                 </div>
               </div>
-              <button
-                onClick={(e) => { e.stopPropagation(); setPhase('input'); }}
-                className="text-text-secondary hover:text-text-primary transition-colors p-1"
-                onPointerDown={(e) => e.stopPropagation()}
-              >
-                <X size={20} />
-              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setIsExpanded(prev => !prev); }}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  aria-label={isExpanded ? 'Collapse chat' : 'Expand chat'}
+                  className="text-text-secondary hover:text-text-primary transition-colors p-1"
+                >
+                  {isExpanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setPhase('input'); }}
+                  className="text-text-secondary hover:text-text-primary transition-colors p-1"
+                  onPointerDown={(e) => e.stopPropagation()}
+                >
+                  <X size={20} />
+                </button>
+              </div>
             </div>
 
             {/* Messages */}
